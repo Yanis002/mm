@@ -85,7 +85,7 @@ static_assert(sizeof(double) == sizeof(uint64_t), "Double is assumed to be 64-bi
 #define F64_GET_SGN(bits)    (((bits) >> 63) & 1)               //  1-bit
 #define F64_GET_EXP(bits)    ((((bits) >> 52) & 0x7FF) - 0x3FF) // 15-bit
 #define F64_GET_MANT_H(bits) (((bits) >> 32) & 0xFFFFF)         // 20-bit
-#define F64_GET_MANT_L(bits) ((bits)&0xFFFFFFFF)                // 32-bit
+#define F64_GET_MANT_L(bits) ((bits) & 0xFFFFFFFF)              // 32-bit
 
 static UNUSED void
 f64_to_f80(double f64, uint8_t *f80)
@@ -96,8 +96,12 @@ f64_to_f80(double f64, uint8_t *f80)
     } f80tmp;
 
     // get f64 bits
-
-    uint64_t f64_bits = *(uint64_t *)&f64;
+    union {
+        double f;
+        uint64_t u;
+    } tp;
+    tp.f = f64;
+    uint64_t f64_bits = tp.u;
 
     int f64_sgn = F64_GET_SGN(f64_bits);
     int f64_exponent = F64_GET_EXP(f64_bits);
@@ -155,8 +159,12 @@ f80_to_f64(double *f64, uint8_t *f80)
                         ((uint64_t)f64_mantissa_hi << 32) | ((uint64_t)f64_mantissa_lo);
 
     // write double
-
-    *f64 = *(double *)&f64_bits;
+    union {
+        double f;
+        uint64_t u;
+    } tp;
+    tp.u = f64_bits;
+    *f64 = tp.f;
 }
 
 static void

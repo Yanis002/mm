@@ -127,14 +127,14 @@ s32 func_80A68860(EnMushi2* this, PlayState* play) {
     CollisionPoly* sp3C;
     f32 temp_f0 = BgCheck_EntityRaycastFloor5(&play->colCtx, &sp3C, &bgId, &this->actor, &this->actor.world.pos);
     WaterBox* waterBox;
-    f32 sp30;
+    f32 waterSurface;
 
     if ((temp_f0 > (BGCHECK_Y_MIN + 1)) && ((this->actor.world.pos.y - 150.0f) < temp_f0)) {
         return true;
     }
 
-    return WaterBox_GetSurface1_2(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z, &sp30,
-                                  &waterBox);
+    return BgCheck_GetWaterSurfaceNoBgId(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z,
+                                         &waterSurface, &waterBox);
 }
 
 s32 func_80A68910(EnMushi2* this, PlayState* play) {
@@ -528,16 +528,16 @@ void func_80A697C4(EnMushi2* this, PlayState* play) {
 
     if (!(this->unk_30C & (0x10 | 0x4))) {
         WaterBox* waterBox;
-        f32 sp2C;
+        f32 waterSurface;
 
         this->unk_30C &= ~(0x40 | 0x8 | 0x2);
         if (!func_80A69468(this, play) && !func_80A6958C(this, play)) {
             func_80A6969C(this, play);
         }
 
-        if (WaterBox_GetSurface1_2(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z, &sp2C,
-                                   &waterBox)) {
-            this->actor.depthInWater = sp2C - this->actor.world.pos.y;
+        if (BgCheck_GetWaterSurfaceNoBgId(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z,
+                                          &waterSurface, &waterBox)) {
+            this->actor.depthInWater = waterSurface - this->actor.world.pos.y;
             if (this->actor.depthInWater >= 1.0f) {
                 this->unk_30C |= 0x20;
             } else {
@@ -577,14 +577,14 @@ void func_80A697C4(EnMushi2* this, PlayState* play) {
 s32 func_80A699E4(EnMushi2* this, PlayState* play) {
     s32 pad;
     WaterBox* waterBox;
-    f32 sp3C;
+    f32 waterSurface;
 
     if (this->unk_328.y < 0.0f) {
         f32 x = (2.0f * this->unk_328.x) + this->actor.world.pos.x;
         f32 y = (2.0f * this->unk_328.y) + this->actor.world.pos.y;
         f32 z = (2.0f * this->unk_328.z) + this->actor.world.pos.z;
 
-        if (WaterBox_GetSurface1_2(play, &play->colCtx, x, z, &sp3C, &waterBox) && (y <= sp3C)) {
+        if (BgCheck_GetWaterSurfaceNoBgId(play, &play->colCtx, x, z, &waterSurface, &waterBox) && (y <= waterSurface)) {
             return true;
         }
     }
@@ -680,7 +680,7 @@ s32 EnMushi2_IsUnderwater(EnMushi2* this, PlayState* play) {
     f32 waterSurface;
     s32 bgId;
 
-    if (WaterBox_GetSurfaceImpl(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z, &waterSurface,
+    if (BgCheck_GetWaterSurface(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z, &waterSurface,
                                 &waterBox, &bgId) &&
         (this->actor.world.pos.y < waterSurface)) {
         return true;
@@ -919,7 +919,7 @@ void func_80A6A824(EnMushi2* this, PlayState* play) {
 }
 
 void func_80A6A984(EnMushi2* this) {
-    if (Rand_Next() & 1) {
+    if ((Rand_Next() % 2) != 0) {
         this->unk_370 = 0x800;
     } else {
         this->unk_370 = -0x800;
@@ -1035,7 +1035,7 @@ void func_80A6AE7C(EnMushi2* this, PlayState* play) {
     temp_f2 = this->actor.scale.x - (1.0f / 20000.0f);
     Actor_SetScale(&this->actor, CLAMP_MIN(temp_f2, 0.001f));
     if ((this->actor.flags & ACTOR_FLAG_INSIDE_CULLING_VOLUME) && (this->actor.depthInWater > 5.0f) &&
-        (this->actor.depthInWater < 30.0f) && ((s32)(Rand_Next() & 0x1FF) < this->unk_368)) {
+        (this->actor.depthInWater < 30.0f) && ((s32)(Rand_Next() % 0x200) < this->unk_368)) {
         EffectSsBubble_Spawn(play, &this->actor.world.pos, -5.0f, 5.0f, 5.0f,
                              ((Rand_ZeroOne() * 4.0f) + 2.0f) * this->actor.scale.x);
     }

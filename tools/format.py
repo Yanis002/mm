@@ -15,7 +15,7 @@ from typing import List
 
 # clang-format, clang-tidy and clang-apply-replacements default version
 # This specific version is used when available, for more consistency between contributors
-CLANG_VER = 14
+CLANG_VER = 19
 
 # Clang-Format options (see .clang-format for rules applied)
 FORMAT_OPTS = "-i -style=file"
@@ -30,7 +30,7 @@ APPLY_OPTS = ""
 # Compiler options used with Clang-Tidy
 # Normal warnings are disabled with -Wno-everything to focus only on tidying
 INCLUDES = "-Iinclude -Isrc -Ibuild/n64-us -I."
-DEFINES = "-D_LANGUAGE_C -DNON_MATCHING"
+DEFINES = "-D_LANGUAGE_C -DNON_MATCHING -DBUILD_CREATOR=\"\" -DBUILD_DATE=__DATE__ -DBUILD_TIME=__TIME__"
 COMPILER_OPTS = f"-fno-builtin -std=gnu90 -m32 -Wno-everything {INCLUDES} {DEFINES}"
 
 

@@ -65,10 +65,10 @@ Input sPostmanTimerInput[MAXCONTROLLERS];
 
 #define RESTRICTIONS_SET(hGauge, bButton, aButton, tradeItems, songOfTime, songOfDoubleTime, invSongOfTime, \
                          songOfSoaring, songOfStorms, masks, pictoBox, all)                                 \
-    ((((hGauge)&3) << 6) | (((bButton)&3) << 4) | (((aButton)&3) << 2) | (((tradeItems)&3) << 0)),          \
-        ((((songOfTime)&3) << 6) | (((songOfDoubleTime)&3) << 4) | (((invSongOfTime)&3) << 2) |             \
-         (((songOfSoaring)&3) << 0)),                                                                       \
-        ((((songOfStorms)&3) << 6) | (((masks)&3) << 4) | (((pictoBox)&3) << 2) | (((all)&3) << 0))
+    ((((hGauge) & 3) << 6) | (((bButton) & 3) << 4) | (((aButton) & 3) << 2) | (((tradeItems) & 3) << 0)),  \
+        ((((songOfTime) & 3) << 6) | (((songOfDoubleTime) & 3) << 4) | (((invSongOfTime) & 3) << 2) |       \
+         (((songOfSoaring) & 3) << 0)),                                                                     \
+        ((((songOfStorms) & 3) << 6) | (((masks) & 3) << 4) | (((pictoBox) & 3) << 2) | (((all) & 3) << 0))
 
 // Common patterns
 #define RESTRICTIONS_NONE RESTRICTIONS_SET(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -1752,7 +1752,7 @@ void Interface_UpdateButtonsPart2(PlayState* play) {
             }
             gSaveContext.buttonStatus[EQUIP_SLOT_B] = BTN_ENABLED;
         }
-    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_90_20)) {
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYING_FISHERMAN_JUMPING_GAME)) {
         // Fishermans's jumping minigame
         for (i = EQUIP_SLOT_C_LEFT; i <= EQUIP_SLOT_C_RIGHT; i++) {
             if (gSaveContext.buttonStatus[i] == BTN_ENABLED) {
@@ -1761,7 +1761,7 @@ void Interface_UpdateButtonsPart2(PlayState* play) {
         }
 
         Interface_SetHudVisibility(HUD_VISIBILITY_B);
-    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_82_08)) {
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYING_SWORDSMAN_MINIGAME)) {
         // Swordsman's log minigame
         for (i = EQUIP_SLOT_C_LEFT; i <= EQUIP_SLOT_C_RIGHT; i++) {
             if (gSaveContext.buttonStatus[i] == BTN_ENABLED) {
@@ -2282,7 +2282,7 @@ void Interface_UpdateButtonsPart1(PlayState* play) {
                         Interface_SetHudVisibility(HUD_VISIBILITY_A_B_MINIMAP);
                     } else if ((gSaveContext.minigameStatus == MINIGAME_STATUS_ACTIVE) && CHECK_EVENTINF(EVENTINF_35)) {
                         Interface_SetHudVisibility(HUD_VISIBILITY_B_MINIMAP);
-                    } else if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_82_08) &&
+                    } else if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYING_SWORDSMAN_MINIGAME) &&
                                (gSaveContext.minigameStatus == MINIGAME_STATUS_ACTIVE)) {
                         Interface_SetHudVisibility(HUD_VISIBILITY_B);
                     } else if (play->bButtonAmmoPlusOne >= 2) {

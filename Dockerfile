@@ -3,12 +3,20 @@ FROM ubuntu:24.04 AS build
 ENV TZ=UTC
 ENV LANG=C.UTF-8
 
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# Add source from practicerom-dev install
+# PracticeRom installation instructions: https://github.com/PracticeROM/packages 
+
+RUN apt-get update && apt-get install -y curl && \
+ curl -O https://practicerom.com/public/packages/debian/dists/stable/practicerom-repository_latest_$(dpkg --print-architecture).deb && \
+dpkg -i practicerom-repository_latest_$(dpkg --print-architecture).deb
+
 # Install Required Dependencies
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone && \
-    apt-get update && apt-get install -y \
-    curl \
+RUN apt-get update && apt-get install -y \
     build-essential \
     binutils-mips-linux-gnu \
+    gcc-mips-linux-gnu \
     pkg-config \
     python3 \
     python3-pip \
@@ -18,16 +26,13 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone &
     unzip \
     vbindiff \
     vim \
-    clang-tidy-14 \
-    clang-format-14 \
-    libpng-dev && \
-    # Add source for practicerom-dev install
-    curl https://practicerom.com/public/packages/debian/pgp.pub | apt-key add - && \ 
-    echo deb http://practicerom.com/public/packages/debian staging main >/etc/apt/sources.list.d/practicerom.list && \
-    apt-get update && \
-    apt-get install -y \
-    practicerom-dev && \
-    apt-get clean && \
+    clang-tidy-19 \
+    clang-format-19 \
+    libpng-dev \
+    practicerom-dev
+
+# Post dependencies cleanup
+RUN apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /mm

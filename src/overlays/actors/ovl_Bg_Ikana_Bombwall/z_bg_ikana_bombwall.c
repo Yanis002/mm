@@ -202,7 +202,7 @@ void func_80BD4A14(BgIkanaBombwall* this, PlayState* play) {
         velocity.y = (Rand_ZeroOne() * 18.0f) + 4.0f;
         velocity.z = ((Rand_ZeroOne() - 0.5f) * 3.0f * temp_fs1) + ((temp_fs1 * temp_fs3) * (1.0f / 30.0f));
 
-        scale = (Rand_Next() & 3) + (i >> 1) + 6;
+        scale = (Rand_Next() % 4) + (i >> 1) + 6;
 
         if ((i & 3) == 0) {
             phi_v0 = 32;
@@ -330,7 +330,9 @@ void func_80BD503C(BgIkanaBombwall* this, PlayState* play) {
             func_80BD4A14(this, play);
         }
         this->dyna.actor.draw = NULL;
+#if MM_VERSION >= N64_US
         SoundSource_PlaySfxAtFixedWorldPos(play, &this->dyna.actor.world.pos, 60, NA_SE_EV_WALL_BROKEN);
+#endif
         Flags_SetSwitch(play, BGIKANABOMBWALL_GET_SWITCH_FLAG(&this->dyna.actor));
         if (!BGIKANABOMBWALL_GET_100(&this->dyna.actor)) {
             DynaPoly_DisableCollision(play, &play->colCtx.dyna, this->dyna.bgId);

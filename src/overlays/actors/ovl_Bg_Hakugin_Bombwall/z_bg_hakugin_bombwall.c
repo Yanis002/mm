@@ -199,7 +199,7 @@ void func_80ABC2E0(BgHakuginBombwall* this, PlayState* play) {
         spBC.y = (Rand_ZeroOne() * 17.0f) + 7.0f;
         spBC.z = ((Rand_ZeroOne() - 0.5f) * 10.0f) + (temp_f24 * 0.13333334f);
 
-        temp_s1 = (Rand_Next() & 3) + (i >> 2) + 4;
+        temp_s1 = (Rand_Next() % 4) + (i >> 2) + 4;
 
         if ((Rand_Next() % 4) == 0) {
             phi_v0 = 32;
@@ -347,7 +347,9 @@ s32 func_80ABCB5C(BgHakuginBombwall* this, PlayState* play) {
 
             if (Math3D_Vec3fDistSq(&thisx->world.pos, &this->collider.base.ac->world.pos) <
                 D_80ABCFC0[BGHAKUGIN_BOMBWALL_100(thisx)].unk_1C) {
+#if MM_VERSION >= N64_US
                 SoundSource_PlaySfxAtFixedWorldPos(play, &thisx->world.pos, 60, NA_SE_EV_WALL_BROKEN);
+#endif
                 return true;
             }
         }

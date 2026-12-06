@@ -465,7 +465,7 @@ void EnBal_SetupGroundIdle(EnBal* this) {
         this->eyeTexIndex = TINGLE_EYETEX_OPEN;
         this->idleAnimStage = TINGLE_IDLESTAGE_WAIT;
         Actor_ChangeAnimationByInfo(&this->skelAnime, sAnimationInfo, TINGLE_ANIM_IDLE);
-    } else if (Rand_Next() & 1) {
+    } else if ((Rand_Next() % 2) != 0) {
         this->idleAnimStage = TINGLE_IDLESTAGE_ACTIVITY;
         Actor_ChangeAnimationByInfo(&this->skelAnime, sAnimationInfo, TINGLE_ANIM_TALK);
     } else {
@@ -559,7 +559,7 @@ void EnBal_GroundIdle(EnBal* this, PlayState* play) {
                 Actor_ChangeAnimationByInfo(&this->skelAnime, sAnimationInfo, TINGLE_ANIM_IDLE);
                 this->idleAnimStage++;
             } else if (this->idleAnimStage == TINGLE_IDLESTAGE_WAIT) {
-                if (Rand_Next() & 1) {
+                if ((Rand_Next() % 2) != 0) {
                     this->forceEyesShut = false;
                     this->eyeTexIndex = TINGLE_EYETEX_OPEN;
                     Actor_ChangeAnimationByInfo(&this->skelAnime, sAnimationInfo, TINGLE_ANIM_TALK);
@@ -821,9 +821,9 @@ void EnBal_TryPurchaseMap(EnBal* this, PlayState* play) {
         if (play->msgCtx.choiceIndex != TINGLE_MAPCHOICE_CANCEL) {
             // Get price depending on which map player wants to buy
             if (play->msgCtx.choiceIndex == TINGLE_MAPCHOICE_PROXIMAL) {
-                price = play->msgCtx.unk1206C;
+                price = play->msgCtx.firstChoicePrice;
             } else {
-                price = play->msgCtx.unk12070;
+                price = play->msgCtx.secondChoicePrice;
             }
 
             if (gSaveContext.save.saveInfo.playerData.rupees < price) {

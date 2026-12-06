@@ -17,7 +17,7 @@
 #define BOMBERS_NOTEBOOK_ENTRY_GET_END_TIME(row, entry) ((&sBombersNotebookEntries[row][entry])[2])
 
 #define BOMBERS_NOTEBOOK_ENTRY(pos, day, event, startTime, endTime) \
-    ((pos)&0xF000) | (((day)&0xF) << 8) | ((event)&0xFF), (startTime), (endTime)
+    ((pos) & 0xF000) | (((day) & 0xF) << 8) | ((event) & 0xFF), (startTime), (endTime)
 #define BOMBERS_NOTEBOOK_ENTRY_END 0x9999
 
 #define BOMBERS_NOTEBOOK_ENTRY_POS_CENTER 0x0000
@@ -1113,7 +1113,9 @@ void BombersNotebook_LoadFiles(BombersNotebook* this, s32 flag) {
             if (this->scheduleDmaSegment == NULL) {
                 break;
             }
+#if MM_VERSION >= N64_US
             CmpDma_LoadAllFiles(this->scheduleDmaSegmentStart, this->scheduleDmaSegment, this->scheduleDmaSegmentSize);
+#endif
             osCreateMesgQueue(&this->loadQueue, this->loadMsg, ARRAY_COUNT(this->loadMsg));
             DmaMgr_RequestAsync(&this->dmaRequest, this->scheduleSegment, this->scheduleSegmentStart,
                                 this->scheduleSegmentSize, 0, &this->loadQueue, NULL);

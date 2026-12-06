@@ -4,7 +4,7 @@ ifeq ($(shell which xml2-config),)
   $(error xml2-config not found. Did you install libxml2-dev?)
 endif
 
-CLANG_FORMAT := clang-format-14
+CLANG_FORMAT := clang-format-19
 FORMAT_ARGS := -i -style=file
 
 CC := gcc
@@ -46,7 +46,7 @@ sfc_LDFLAGS     := $(XML_LDFLAGS)
 
 define COMPILE =
 $(1): $($1_SOURCES)
-	$(CC) $(CFLAGS) $($1_CFLAGS) $$^ $($1_LDFLAGS) -o $$@
+	$(CC) $(CFLAGS) $(OPTFLAGS) $($1_CFLAGS) $$^ $($1_LDFLAGS) -o $$@
 endef
 
 $(foreach p,$(PROGRAMS),$(eval $(call COMPILE,$(p))))
